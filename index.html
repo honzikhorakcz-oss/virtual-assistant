@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Virtual Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">VA</div>
+      <span>My Assistant</span>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="switchTab('tasks', this)">
+        <span class="nav-icon">&#10003;</span> Tasks
+      </button>
+      <button class="nav-btn" onclick="switchTab('messages', this)">
+        <span class="nav-icon">&#9993;</span> Messages
+      </button>
+      <button class="nav-btn" onclick="switchTab('notes', this)">
+        <span class="nav-icon">&#128221;</span> Notes
+      </button>
+      <button class="nav-btn" onclick="switchTab('clients', this)">
+        <span class="nav-icon">&#128100;</span> Clients
+      </button>
+    </nav>
+  </div>
+
+  <div class="main">
+
+    <div id="tasks" class="section visible">
+      <div class="section-header">
+        <h1>Tasks</h1>
+        <div class="add-row">
+          <input type="text" id="new-task" placeholder="Add a new task..." />
+          <select id="priority">
+            <option value="high">High</option>
+            <option value="med" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <button onclick="addTask()">+ Add</button>
+        </div>
+      </div>
+      <div id="task-list" class="list"></div>
+    </div>
+
+    <div id="messages" class="section">
+      <div class="section-header">
+        <h1>Client messages</h1>
+        <div class="add-row">
+          <input type="text" id="client-name" placeholder="Client name..." style="max-width:160px;" />
+          <button onclick="addClient()">+ New chat</button>
+        </div>
+      </div>
+      <div class="messages-layout">
+        <div class="client-list" id="client-list"></div>
+        <div class="chat-area">
+          <div class="chat-messages" id="chat-messages"></div>
+          <div class="chat-input-row">
+            <input type="text" id="msg-input" placeholder="Type a message..." onkeydown="if(event.key==='Enter') sendMessage()" />
+            <button onclick="sendMessage()">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="notes" class="section">
+      <div class="section-header">
+        <h1>Notes</h1>
+        <button onclick="addNote()">+ New note</button>
+      </div>
+      <div id="notes-list" class="notes-grid"></div>
+    </div>
+
+    <div id="clients" class="section">
+      <div class="section-header">
+        <h1>Clients</h1>
+        <button onclick="addClientCard()">+ Add client</button>
+      </div>
+      <div id="clients-list" class="clients-grid"></div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
